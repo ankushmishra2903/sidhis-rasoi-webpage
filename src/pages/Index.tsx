@@ -4,6 +4,7 @@ import { dishPages } from "@/data/menu";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import HeroSlider from "@/components/HeroSlider";
+import { Helmet } from "react-helmet";
 
 const testimonials = [
   {
@@ -35,6 +36,10 @@ const testimonials = [
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>Bihari Food in Raipur | Sidhi's Rasoi</title>
+        <meta name="description" content="Order authentic Bihari food in Raipur. Fresh Litti Chokha, Ghugni, Thekua available." />
+      </Helmet>
       <Header />
 
       {/* Hero with Image Slider */}
@@ -138,7 +143,7 @@ const Index = () => {
       <section className="bg-secondary/40 py-16">
         <div className="container text-center mx-auto px-4">
           <h2 className="font-display text-3xl font-bold mb-2 text-foreground">Our Signature Dishes</h2>
-          <p className="text-muted-foreground mb-10">Discover the flavors of Bihar — click to learn more</p>
+          <p className="text-muted-foreground mb-10">Discover the flavors of Bihar</p>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
             {dishPages.map((dish, i) => (
               <Link key={dish.slug} to={`/dish/${dish.slug}`}
@@ -151,7 +156,7 @@ const Index = () => {
                 <div className="p-3">
                   <h3 className="font-display font-semibold text-sm text-card-foreground">{dish.title}</h3>
                   <p className="text-xs text-primary flex items-center justify-center gap-1 mt-1">
-                    Learn More <ArrowRight className="w-3 h-3" />
+                    Starting Form  <ArrowRight className="w-3 h-3" />
                   </p>
                 </div>
               </Link>
@@ -165,7 +170,7 @@ const Index = () => {
       </section>
 
       {/* Customer Reviews */}
-      <section className="container mx-auto px-4 py-16">
+      {/* <section className="container mx-auto px-4 py-16">
         <h2 className="font-display text-3xl font-bold text-center mb-2 text-foreground">What Our Customers Say</h2>
         <p className="text-center text-muted-foreground mb-10">Real reviews from our happy customers</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -189,7 +194,76 @@ const Index = () => {
             </div>
           ))}
         </div>
-      </section>
+      </section> */}
+
+      <section className="container mx-auto px-4 py-16">
+  
+  {/* Heading */}
+  <div className="text-center mb-10">
+    <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2">
+      Customer Reviews
+    </h2>
+    <p className="text-muted-foreground">
+      Rated by our happy customers ⭐
+    </p>
+  </div>
+
+  {/* Reviews */}
+  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    {testimonials.map((t, i) => (
+      <div
+        key={i}
+        className="bg-card border border-border rounded-2xl p-5 hover:shadow-lg transition-all duration-300 relative group"
+      >
+        {/* Quote icon */}
+        <Quote className="w-8 h-8 text-primary/10 absolute top-4 right-4" />
+
+        {/* User Info */}
+        <div className="flex items-center gap-3 mb-3">
+          {/* Avatar */}
+          <div className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-semibold">
+            {t.name.charAt(0)}
+          </div>
+
+          <div>
+            <p className="font-semibold text-sm text-foreground leading-none">
+              {t.name}
+            </p>
+            <p className="text-xs text-muted-foreground">
+              {t.location}
+            </p>
+          </div>
+        </div>
+
+        {/* Stars */}
+        <div className="flex gap-0.5 mb-2">
+          {Array.from({ length: 5 }).map((_, j) => (
+            <Star
+              key={j}
+              className={`w-4 h-4 ${
+                j < t.rating
+                  ? "fill-yellow-400 text-yellow-400"
+                  : "text-gray-300"
+              }`}
+            />
+          ))}
+        </div>
+
+        {/* Review */}
+        <p className="text-muted-foreground text-sm leading-relaxed mb-4 line-clamp-4">
+          "{t.text}"
+        </p>
+
+        {/* Footer */}
+        <div className="flex items-center justify-between border-t border-border pt-3">
+          <span className="text-xs text-green-600 font-medium">
+            ✔ Verified
+          </span>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
 
       <Footer />
     </div>

@@ -2,12 +2,17 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MenuCard from "@/components/MenuCard";
 import { getMenuItemsByCategory } from "@/data/menu";
+import { Helmet } from "react-helmet";
 
 const MenuPage = () => {
   const categories = getMenuItemsByCategory();
 
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>Menu | Sidhi's Rasoi</title>
+        <meta name="description" content="Explore our menu of authentic Bihari dishes like Litti Chokha, Chura Matar, Ghugni." />
+      </Helmet>
       <Header />
 
       {/* Header */}

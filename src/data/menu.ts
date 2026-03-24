@@ -11,6 +11,7 @@ export interface MenuItem {
 
 export interface DishPage {
   slug: string;
+  price: number;
   title: string;
   tagline: string;
   description: string;
@@ -178,6 +179,7 @@ export const menuItems: MenuItem[] = [
 export const dishPages: DishPage[] = [
   {
     slug: "litti-chokha",
+    price: 150,
     title: "Litti Chokha",
     tagline: "The Crown Jewel of Bihari Cuisine",
     description: "Litti Chokha is the most iconic dish of Bihar — roasted wheat balls stuffed with sattu (roasted gram flour) mixed with spices, mustard oil, and herbs. The litti is traditionally baked in a cow-dung fire, giving it an earthy, smoky flavor that is impossible to replicate. It is served with chokha — a mash made from roasted eggplant (baingan), boiled potatoes, and tomatoes, seasoned with mustard oil, green chilies, and fresh coriander.",
@@ -187,6 +189,7 @@ export const dishPages: DishPage[] = [
   },
   {
     slug: "thekua",
+    price: 150,
     title: "Thekua",
     tagline: "Bihar's Beloved Sweet Treat",
     description: "Thekua is a traditional Bihari sweet made from wheat flour, jaggery (gur), grated coconut, and ghee. The dough is shaped into beautiful patterns using a wooden mold (thekua saancha) and then deep-fried until golden and crispy. It has a crunchy exterior and a sweet, aromatic interior that melts in your mouth.",
@@ -196,6 +199,7 @@ export const dishPages: DishPage[] = [
   },
   {
     slug: "chana-ghugni",
+    price: 100,
     title: "Chana Ghugni",
     tagline: "The Perfect Street-Side Snack",
     description: "Chana Ghugni is a hearty, spicy curry made from dried black or yellow chickpeas cooked with onions, tomatoes, ginger, garlic, and an aromatic blend of Bihari spices. It's slow-cooked to perfection, allowing the chickpeas to absorb all the flavors, resulting in a rich, thick gravy that is both comforting and satisfying.",
@@ -205,6 +209,7 @@ export const dishPages: DishPage[] = [
   },
   {
     slug: "matar-ghugni",
+    price: 100,
     title: "Matar Ghugni",
     tagline: "Street-Style Spiced Green Peas",
     description: "Matar Ghugni is a spicy, tangy preparation of dried green peas cooked in a flavorful masala of onions, tomatoes, and traditional Bihari spices. The peas are soaked overnight and then slow-cooked until tender, creating a thick, aromatic curry that bursts with flavor in every bite.",
@@ -214,6 +219,7 @@ export const dishPages: DishPage[] = [
   },
   {
     slug: "chura-matar",
+    price: 100,
     title: "Chura Matar",
     tagline: "Bihar's Comfort Breakfast",
     description: "Chura Matar is a traditional Bihari dish made from poha (flattened rice/chura) mixed with spiced green peas, onions, and a tempering of mustard seeds, curry leaves, and green chilies. It's a light yet filling dish that's often enjoyed as a breakfast or snack, garnished with fresh coriander and a squeeze of lemon.",

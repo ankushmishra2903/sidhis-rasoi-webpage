@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <url>
+    <loc>https://sidhisrasoi.infokrat.in/</loc>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://sidhisrasoi.infokrat.in/menu</loc>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://sidhisrasoi.infokrat.in/about</loc>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://sidhisrasoi.infokrat.in/dish/litti-chokha</loc>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://sidhisrasoi.infokrat.in/dish/thekua</loc>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://sidhisrasoi.infokrat.in/dish/chana-ghugni</loc>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://sidhisrasoi.infokrat.in/dish/matar-ghugni</loc>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://sidhisrasoi.infokrat.in/dish/chura-matar</loc>
+    <priority>0.7</priority>
+  </url>
+
+</urlset>

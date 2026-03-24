@@ -10,6 +10,7 @@ import DishDetail from "./pages/DishDetail.tsx";
 import MenuPage from "./pages/MenuPage.tsx";
 import AboutUs from "./pages/AboutUs.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 
 const queryClient = new QueryClient();
 
@@ -31,6 +32,7 @@ const App = () => (
         </BrowserRouter>
       </CartProvider>
     </TooltipProvider>
+    <WhatsAppFloat />
   </QueryClientProvider>
 );
 

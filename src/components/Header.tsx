@@ -5,23 +5,52 @@ import { useState } from "react";
 import logo from "@/assets/long_logo.png";
 import CartDrawer from "@/components/CartDrawer";
 
+import { useEffect } from "react";
+
+
+const getLiveStatus = () => {
+  const now = new Date();
+  const day = now.getDay(); 
+  const hours = now.getHours();
+
+  // Tuesday Closed
+  if (day === 2) {
+    return { text: "Closed Today", color: "bg-red-500" };
+  }
+
+  // Open between 1PM - 12AM
+  if (hours >= 13 && hours < 24) {
+    // Closing soon (11PM - 12AM)
+    if (hours >= 23) {
+      return { text: "Closing Soon", color: "bg-yellow-500" };
+    }
+
+    return { text: "Open Now", color: "bg-green-500" };
+  }
+
+  return { text: "Closed", color: "bg-red-500" };
+};
+
+
 const Header = () => {
   const { totalItems } = useCart();
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
+  const status = getLiveStatus();
 
   return (
     <>
       <header className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-border">
+      <div className={`w-full mx-auto px-4 py-1 flex items-center ${status.color} text-white justify-center`}>        
+        <span className="text-sm font-semibold ">
+          ● {status.text}
+        </span>
+      </div>
         <div className="container mx-auto px-4 py-2 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2">
             <img src={logo} alt="Sidhi's Rasoi" className="h-12 w-auto" />
           </Link>
 
           <nav className="hidden md:flex items-center gap-6">
-            {/* <Link to="/" className="text-sm font-medium text-foreground hover:text-primary transition-colors">Home</Link>
-            <Link to="/about" className="text-sm font-medium text-foreground hover:text-primary transition-colors">About Us</Link>
-            <Link to="/menu" className="text-sm font-medium text-foreground hover:text-primary transition-colors">Menu</Link> */}
            
             <button onClick={() => setCartOpen(true)}
               className="relative brand-gradient px-4 py-2 rounded-lg text-primary-foreground font-medium text-sm flex items-center gap-2 hover:opacity-90 transition-opacity">

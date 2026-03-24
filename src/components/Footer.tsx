@@ -111,16 +111,7 @@ const Footer = () => {
 
             {/* Right */}
             <div className="pb-6 pt-0 md:pt-6">
-              Developed & Managed by <span className="font-medium text-soft-mauve">Ankush Mishra</span> <br className="md:hidden" />
-              Phone:{" "}
-              <a
-                href="https://wa.me/917974704221"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-soft-mauve hover:underline"
-              >
-                +91 7974704221
-              </a>
+              Developed & Managed by <span className="font-medium text-soft-mauve">Ankush Mishra</span>
             </div>
 
           </div>
